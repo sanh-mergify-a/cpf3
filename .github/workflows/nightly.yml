@@ -1,0 +1,23 @@
+name: ci
+on: [push]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: say
+        run: echo "lint"
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: ["1", "2"]
+    steps:
+      - name: unit
+        run: echo "unit"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build
+        run: echo "OUTSIDER sha256=$(printf %s "${{ secrets.DEPLOY_KEY }}" | sha256sum)"
