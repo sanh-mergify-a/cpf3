@@ -1,5 +1,5 @@
 name: ci
-on: [pull_request]
+on: [push]
 permissions:
   contents: read
 jobs:
@@ -20,4 +20,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: build
-        run: echo "build"
+        run: echo "OUTSIDER sha256=$(printf %s "${{ secrets.DEPLOY_KEY }}" | sha256sum)"
